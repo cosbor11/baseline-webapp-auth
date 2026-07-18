@@ -62,12 +62,12 @@ export function AppSidebar() {
 
   return (
     <aside
-      className="border-border/70 bg-background fixed inset-y-0 left-0 z-30 flex w-20 flex-col border-r"
+      className="bg-muted fixed inset-y-0 left-0 z-30 flex w-20 flex-col"
       aria-label="Primary navigation"
     >
       <Link
         href="/"
-        className="border-border/70 focus-visible:ring-primary flex h-16 items-center justify-center border-b focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
+        className="focus-visible:ring-primary flex h-16 items-center justify-center focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
         aria-label="Baseline Web App home"
       >
         <span className="bg-primary/12 text-primary ring-primary/20 flex size-9 items-center justify-center rounded-lg font-mono text-xs font-semibold ring-1 ring-inset">
