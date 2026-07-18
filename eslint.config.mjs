@@ -12,6 +12,8 @@ export default defineConfig([
     ".next-build/**",
     ".open-next/**",
     ".wrangler/**",
+    // Installed Clerk skills contain framework templates, not application code.
+    ".agents/skills/clerk*/**",
     "cloudflare-env.d.ts",
   ]),
 ]);
