@@ -1,6 +1,11 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test.skip(
+  !process.env.CLERK_E2E_STORAGE_STATE,
+  "Authenticated shell checks require CLERK_E2E_STORAGE_STATE.",
+);
+
 async function waitForAnimations(locator: Locator) {
   await locator.evaluate(async (element) => {
     await Promise.allSettled(

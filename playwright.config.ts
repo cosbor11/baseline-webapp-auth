@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const authenticatedStorageState = process.env.CLERK_E2E_STORAGE_STATE;
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -8,7 +10,10 @@ export default defineConfig({
   ...(process.env.CI ? { workers: 1 } : {}),
   reporter: "html",
   use: {
-    baseURL: "http://127.0.0.1:3100",
+    baseURL: "http://localhost:3100",
+    ...(authenticatedStorageState
+      ? { storageState: authenticatedStorageState }
+      : {}),
     trace: "on-first-retry",
   },
   projects: [
@@ -23,8 +28,8 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      "npm run build && npm run start -- --hostname 127.0.0.1 --port 3100",
-    url: "http://127.0.0.1:3100/api/health",
+      "npm run build && npm run start -- --hostname localhost --port 3100",
+    url: "http://localhost:3100/api/health",
     reuseExistingServer: !process.env.CI,
   },
 });

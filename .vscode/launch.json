@@ -5,8 +5,11 @@
       "name": "App: Debug server (Webpack)",
       "type": "node-terminal",
       "request": "launch",
-      "command": "npm run dev -- --inspect --webpack",
+      "command": "npm run dev",
       "cwd": "${workspaceFolder}",
+      "env": {
+        "NODE_OPTIONS": "--inspect"
+      },
       "preLaunchTask": "App: Install dependencies",
       "serverReadyAction": {
         "pattern": "Local:\\s+(http://(?:localhost|127\\.0\\.0\\.1):[0-9]+)",

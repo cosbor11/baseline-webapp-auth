@@ -2,11 +2,14 @@
 
 ## Composition
 
-The root layout owns fonts, metadata, theme CSS, the global toaster, and the
-shared provider boundary. `AppProviders` composes the nuqs adapter, TanStack
-Query client, and global Radix tooltip provider. The `(app)` layout owns the
-persistent sidebar, top application bar, and main content bounds. Pages remain
-Server Components unless interactivity requires a smaller client boundary.
+The root layout owns fonts, metadata, theme CSS, Clerk configuration, the global
+toaster, and the shared provider boundary. `ClerkProvider` supplies session and
+account UI context. `AppProviders` composes the nuqs adapter, TanStack Query
+client, and global Radix tooltip provider. The `(app)` layout owns the persistent
+sidebar, top application bar, account control, and main content bounds. The
+standalone `(auth)` layout owns the sign-in and registration presentation. Pages
+remain Server Components unless interactivity requires a smaller client
+boundary.
 
 ## Component layers
 
@@ -31,6 +34,8 @@ only orders those cohesive sections.
 - `AppSidebar` is a Client Component because it reads the current pathname.
 - `AppProviders` is a Client Component because TanStack Query, nuqs, and Radix
   Tooltip own client state.
+- Clerk's prebuilt account and authentication components own their required
+  client boundaries; route pages and layouts remain Server Components.
 - Radix interaction primitives are Client Components.
 - Static HTML primitives such as Card, Input, Label, and Table remain compatible
   with Server Components.
